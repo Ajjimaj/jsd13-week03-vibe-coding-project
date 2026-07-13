@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosmos Vault — NASA APOD Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="stars"></div>
+
+  <header class="header">
+    <h1 class="glow">Cosmos Vault</h1>
+    <p class="subtitle">NASA Astronomy Picture of the Day</p>
+  </header>
+
+  <main class="container">
+    <section class="controls glass">
+      <label for="date-picker" class="label">Explore a different date</label>
+      <div class="date-row">
+        <input type="date" id="date-picker" class="date-input" max="">
+        <button id="explore-btn" class="btn neon">Explore</button>
+        <button id="surprise-btn" class="btn outline-neon">🚀 Surprise Me</button>
+      </div>
+      <p class="hint">Leave empty for today's picture, or let fate decide</p>
+    </section>
+
+    <section id="content" class="glass card">
+      <div id="loader" class="loader hidden">
+        <div class="spinner"></div>
+        <p>Reaching across the cosmos…</p>
+      </div>
+      <div id="apod-result" class="hidden">
+        <div class="media-container" id="media-container"></div>
+        <div class="info">
+          <h2 id="title"></h2>
+          <p class="date-badge" id="date-display"></p>
+          <p id="explanation"></p>
+        </div>
+      </div>
+      <div id="placeholder" class="placeholder">
+        <span class="placeholder-icon">🧑‍🚀</span>
+        <p>Select a date and click <strong>Explore</strong> to journey through space.</p>
+        <p class="placeholder-sub">Or hit <strong>🚀 Surprise Me</strong> for a cosmic adventure!</p>
+      </div>
+      <div id="error" class="error hidden">
+        <span class="placeholder-icon">⚠️</span>
+        <p id="error-message"></p>
+      </div>
+    </section>
+
+    <section class="search-section glass">
+      <label class="label">🛸 Cosmic Search</label>
+      <p class="search-desc">Explore NASA's image &amp; video library</p>
+      <div class="search-row">
+        <input type="text" id="search-input" class="date-input" placeholder="Search the universe (e.g. Apollo, Mars, Nebula)...">
+        <button id="search-btn" class="btn neon">Search</button>
+      </div>
+      <div id="search-loader" class="search-loader hidden">
+        <div class="spinner"></div>
+        <p>Scanning the cosmos…</p>
+      </div>
+      <div id="search-results" class="search-grid hidden"></div>
+      <div id="search-placeholder" class="search-placeholder">
+        <p>Your discoveries will appear here</p>
+      </div>
+      <div id="search-error" class="search-error hidden"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Data sourced from <a href="https://api.nasa.gov" target="_blank" rel="noopener">NASA APOD API</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
